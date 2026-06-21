@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexure Studios | Owner Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ----------------------------------------------------
+       1. DESIGN SYSTEM & ROOT VARIABLES (PREMIUM WHITE THEME)
+       ---------------------------------------------------- */
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      
+      /* Colors */
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #06b6d4;
+      --accent: #7c3aed;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      
+      --border-color: #e2e8f0;
+      --border-hover: #cbd5e1;
+      
+      /* Typography */
+      --font-display: 'Outfit', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      
+      --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+      --box-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ----------------------------------------------------
+       2. LOGIN SCREEN
+       ---------------------------------------------------- */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      background: radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.03) 0%, transparent 40%);
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .login-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 2rem;
+    }
+
+    .login-logo-symbol {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .login-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .login-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 1.25rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper svg {
+      position: absolute;
+      left: 1rem;
+      color: var(--text-light);
+      width: 18px;
+      height: 18px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.8rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-main);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      width: 100%;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #6d28d9;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-main);
+      border-color: var(--border-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #fff;
+    }
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .demo-hint {
+      margin-top: 1.5rem;
+      padding: 0.8rem;
+      background-color: rgba(124, 58, 237, 0.03);
+      border: 1px dashed rgba(124, 58, 237, 0.2);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ----------------------------------------------------
+       3. PORTAL CORE LAYOUT
+       ---------------------------------------------------- */
+    .portal-layout {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Top Navigation Header */
+    .portal-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-logo-symbol {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .portal-badge {
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .user-profile-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: rgba(124, 58, 237, 0.08);
+    }
+
+    .user-info-text {
+      text-align: right;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .user-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .logout-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .logout-btn:hover {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.2);
+      background-color: rgba(239, 68, 68, 0.02);
+    }
+
+    /* Portal Sidebar & Main Panel Workspace */
+    .portal-workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .portal-sidebar {
+      width: 250px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-color);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .sidebar-link:hover {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    .sidebar-link.active {
+      background-color: rgba(124, 58, 237, 0.08);
+      color: var(--accent);
+    }
+
+    .sidebar-link svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Content Area */
+    .portal-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .portal-tab-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .portal-tab-panel.active {
+      display: block;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-desc {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .panel-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--box-shadow);
+      margin-bottom: 2rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    /* ----------------------------------------------------
+       4. OVERVIEW TAB
+       ---------------------------------------------------- */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 991px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--box-shadow);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .stat-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-card:nth-child(2) .stat-card-icon {
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary);
+    }
+    .stat-card:nth-child(3) .stat-card-icon {
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--success);
+    }
+    .stat-card:nth-child(4) .stat-card-icon {
+      background: rgba(6, 182, 212, 0.08);
+      color: var(--secondary);
+    }
+
+    .stat-card-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-card-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .stat-card-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+      color: var(--text-main);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 991px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feed-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .feed-user-details {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .feed-user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-main);
+    }
+
+    .feed-user-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .feed-user-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .feed-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* ----------------------------------------------------
+       5. CRUD ACTIONS & MODALS
+       ---------------------------------------------------- */
+    .section-header-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .action-btn-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-action-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      background-color: #fff;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-action-small:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: rgba(124, 58, 237, 0.02);
+    }
+
+    .btn-action-small.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+      background-color: rgba(239, 68, 68, 0.02);
+    }
+
+    .btn-action-small svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.3);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background-color: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      color: var(--text-light);
+      background: none;
+      border: none;
+    }
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      background-color: var(--bg-main);
+    }
+
+    /* ----------------------------------------------------
+       6. TABLE LAYOUTS
+       ---------------------------------------------------- */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+    }
+
+    .custom-table th {
+      background-color: var(--bg-main);
+      padding: 0.85rem 1.25rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .custom-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .custom-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-user-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .table-user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--bg-main);
+    }
+
+    .status-badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .status-badge.pending {
+      background-color: rgba(245, 158, 11, 0.08);
+      color: var(--warning);
+    }
+    .status-badge.progress {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--primary);
+    }
+    .status-badge.completed {
+      background-color: rgba(16, 185, 129, 0.08);
+      color: var(--success);
+    }
+
+    /* ----------------------------------------------------
+       7. PHONEPE GATEWAY LAYOUT
+       ---------------------------------------------------- */
+    .gateway-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 991px) {
+      .gateway-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .payment-mockup-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: var(--box-shadow-hover);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .phonepe-header {
+      background: linear-gradient(135deg, #5f259f, #8b5cf6);
+      width: 100%;
+      padding: 1.25rem;
+      border-radius: 16px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(95, 37, 159, 0.2);
+    }
+
+    .qr-container {
+      background-color: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 1.5rem;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .qr-container img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .qr-placeholder-text {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .pay-details-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .pay-details-row:last-of-type {
+      border-bottom: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .pay-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .pay-value {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Simulation Status Overlay */
+    .simulation-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 5;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--border-color);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    .simulation-success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .simulation-success-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ----------------------------------------------------
+       8. UTILS & HELPERS
+       ---------------------------------------------------- */
+    .search-filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-filter-bar input, .search-filter-bar select {
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: #fff;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-filter-bar input:focus, .search-filter-bar select:focus {
+      border-color: var(--accent);
+    }
+
+    .success-alert-box {
+      background-color: rgba(16, 185, 129, 0.08);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Module Layout -->
+  <div class="login-container" id="loginModule">
+    <div class="login-card">
+      <a href="public_site.html" class="login-logo">
+        <div class="login-logo-symbol">N</div>
+        <span>Nexure Studios</span>
+      </a>
+      <h2>Owner Admin Portal</h2>
+      <p>Log in using your master security credentials</p>
+      
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="ownerUsername">Admin Username / ID</label>
+          <div class="input-wrapper">
+            <i data-lucide="shield"></i>
+            <input type="text" id="ownerUsername" class="form-control" placeholder="Default: 9696" required autocomplete="username">
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="ownerPassword">Security Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="key-round"></i>
+            <input type="password" id="ownerPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In to Dashboard</button>
+      </form>
+      
+      <div id="loginError" class="login-error">Invalid Username or Security Password.</div>
+      
+      <div class="demo-hint">
+        <strong>Master Account:</strong><br>
+        ID: <code>9696</code> / Pass: <code>9696</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portal Workspace Layout (Visible only when logged in) -->
+  <div class="portal-layout" id="portalWorkspace" style="display: none;">
+    
+    <!-- Portal Navigation Header -->
+    <header class="portal-header">
+      <div class="brand-group">
+        <a href="public_site.html" class="brand-logo">
+          <div class="brand-logo-symbol">N</div>
+          <span>Nexure</span>
+        </a>
+        <span class="portal-badge">Master Dashboard</span>
+      </div>
+      
+      <div class="user-profile-menu">
+        <div class="user-info-text">
+          <div class="user-name">Nexure Administrator</div>
+          <div class="user-role" id="masterCredentialLabel">User: 9696</div>
+        </div>
+        <div class="user-avatar">AD</div>
+        <button class="logout-btn" onclick="handleLogout()" title="Log Out">
+          <i data-lucide="log-out"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Side Menu + Working Panels -->
+    <div class="portal-workspace">
+      <!-- Sidebar -->
+      <aside class="portal-sidebar">
+        <a class="sidebar-link active" onclick="switchTab('overview', this)">
+          <i data-lucide="layout-dashboard"></i> Overview
+        </a>
+        <a class="sidebar-link" onclick="switchTab('employees', this)">
+          <i data-lucide="users"></i> Manage Employees
+        </a>
+        <a class="sidebar-link" onclick="switchTab('projects', this)">
+          <i data-lucide="briefcase"></i> Project Planner
+        </a>
+        <a class="sidebar-link" onclick="switchTab('attendance', this)">
+          <i data-lucide="calendar-check"></i> Attendance Logs
+        </a>
+        <a class="sidebar-link" onclick="switchTab('payments', this)">
+          <i data-lucide="wallet"></i> PhonePe Gateway
+        </a>
+        <a class="sidebar-link" onclick="switchTab('settings', this)">
+          <i data-lucide="settings"></i> System Settings
+        </a>
+      </aside>
+
+      <!-- Main Working Screen -->
+      <main class="portal-content">
+        
+        <!-- Tab 1: Overview Panel -->
+        <section class="portal-tab-panel active" id="tab-overview">
+          <h1 class="page-title">Executive Summary</h1>
+          <p class="page-desc">High-level view of Nexure Studios metrics and real-time operations.</p>
+          
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-card-icon"><i data-lucide="users"></i></div>
+              <div class="stat-card-details">
+                <span class="stat-card-label">Employees</span>
+                <span class="stat-card-value" id="countEmployees">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon"><i data-lucide="briefcase"></i></div>
+              <div class="stat-card-details">
+                <span class="stat-card-label">Active Tasks</span>
+                <span class="stat-card-value" id="countProjects">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon"><i data-lucide="activity"></i></div>
+              <div class="stat-card-details">
+                <span class="stat-card-label">Active Shifts</span>
+                <span class="stat-card-value" id="countActiveShifts">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon"><i data-lucide="indian-rupee"></i></div>
+              <div class="stat-card-details">
+                <span class="stat-card-label">Payments</span>
+                <span class="stat-card-value" id="countRevenue">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <!-- Left panel: Active Shifts -->
+            <div class="panel-card" style="margin-bottom: 0;">
+              <h3 class="card-title"><i data-lucide="activity" style="color: var(--success);"></i> Real-Time Active Clock-ins</h3>
+              <div class="feed-list" id="activeShiftsFeed">
+                <!-- Dynamically populated list of clocked-in employees -->
+                <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                  No active shifts found. No employees are currently clocked in.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel: Quick Info -->
+            <div class="panel-card" style="margin-bottom: 0;">
+              <h3 class="card-title"><i data-lucide="bell" style="color: var(--accent);"></i> Administrative Guide</h3>
+              <div style="font-size: 0.9rem; line-height: 1.6; color: var(--text-muted);">
+                <p style="margin-bottom: 1rem;">Use the left sidebar menus to oversee employee lists, manage active workloads, review detailed attendance entries, and create PhonePe invoices.</p>
+                <p>Ensure that you change the default security credentials <code>9696</code> inside the <strong>System Settings</strong> panel to maintain dashboard security.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Manage Employees Panel -->
+        <section class="portal-tab-panel" id="tab-employees">
+          <div class="section-header-action">
+            <div>
+              <h1 class="page-title">Employee Roster</h1>
+              <p class="page-desc" style="margin-bottom: 0;">Create, edit, and delete employee system accounts.</p>
+            </div>
+            <button class="btn btn-primary" style="width: auto;" onclick="openAddEmployeeModal()">
+              <i data-lucide="user-plus"></i> Add New Employee
+            </button>
+          </div>
+
+          <div class="success-alert-box" id="employeeSuccessAlert">Employee record updated successfully!</div>
+
+          <div class="panel-card">
+            <div class="table-container">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Employee Details</th>
+                    <th>ID Code</th>
+                    <th>Role</th>
+                    <th>Contact Info</th>
+                    <th>Password</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employeesTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Project Planner Panel -->
+        <section class="portal-tab-panel" id="tab-projects">
+          <div class="section-header-action">
+            <div>
+              <h1 class="page-title">Project & Work Allocator</h1>
+              <p class="page-desc" style="margin-bottom: 0;">Assign and manage task cards for the Nexure design and engineering teams.</p>
+            </div>
+            <button class="btn btn-primary" style="width: auto;" onclick="openAddProjectModal()">
+              <i data-lucide="plus-circle"></i> Create Task Card
+            </button>
+          </div>
+
+          <div class="success-alert-box" id="projectSuccessAlert">Project record updated successfully!</div>
+
+          <div class="panel-card">
+            <div class="table-container">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Task / Project</th>
+                    <th>Assigned To</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projectsTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Attendance Logs Panel -->
+        <section class="portal-tab-panel" id="tab-attendance">
+          <h1 class="page-title">Employee Attendance Audit</h1>
+          <p class="page-desc">Review checked hours, work stamps, and total durations.</p>
+          
+          <div class="search-filter-bar">
+            <input type="text" id="attendanceSearchName" placeholder="Search by name or ID..." oninput="filterAttendanceLogs()">
+            <input type="date" id="attendanceSearchDate" onchange="filterAttendanceLogs()">
+            <button class="btn btn-secondary" style="width: auto; padding: 0.6rem 1.2rem;" onclick="resetAttendanceFilters()">Reset</button>
+          </div>
+
+          <div class="panel-card">
+            <div class="table-container">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Employee Name</th>
+                    <th>Employee ID</th>
+                    <th>Clock In</th>
+                    <th>Clock Out</th>
+                    <th>Total Shift</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 5: PhonePe Gateway Panel -->
+        <section class="portal-tab-panel" id="tab-payments">
+          <h1 class="page-title">PhonePe Custom UPI Gateway</h1>
+          <p class="page-desc">Generate dynamic QR codes for client billing and payments, routed directly to PhonePe account.</p>
+          
+          <div class="panel-card">
+            <div class="gateway-split">
+              <!-- Left Column: Billing Generator form -->
+              <div>
+                <h3 class="card-title"><i data-lucide="file-text" style="color: var(--primary);"></i> Invoice Configuration</h3>
+                <form id="paymentForm" onsubmit="generatePaymentQR(event)">
+                  <div class="input-group">
+                    <label for="payCustomer">Customer / Client Name</label>
+                    <div class="input-wrapper">
+                      <i data-lucide="user"></i>
+                      <input type="text" id="payCustomer" class="form-control" placeholder="e.g. Acme Corp" required>
+                    </div>
+                  </div>
+                  
+                  <div class="input-group">
+                    <label for="payDesc">Billing Description</label>
+                    <div class="input-wrapper">
+                      <i data-lucide="tag"></i>
+                      <input type="text" id="payDesc" class="form-control" placeholder="e.g. Web Design Service" required>
+                    </div>
+                  </div>
+                  
+                  <div class="input-group">
+                    <label for="payAmount">Custom Amount (INR - ₹)</label>
+                    <div class="input-wrapper">
+                      <i data-lucide="indian-rupee"></i>
+                      <input type="number" id="payAmount" class="form-control" placeholder="e.g. 5000" min="1" required>
+                    </div>
+                  </div>
+                  
+                  <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+                    <i data-lucide="qr-code"></i> Generate QR / Pay Now
+                  </button>
+                </form>
+              </div>
+
+              <!-- Right Column: Interactive PhonePe Scanner GUI -->
+              <div>
+                <h3 class="card-title"><i data-lucide="tablet" style="color: var(--accent);"></i> Dynamic Payment Terminal</h3>
+                
+                <div class="payment-mockup-card">
+                  <div class="phonepe-header">
+                    <i data-lucide="shield-check"></i> PhonePe UPI Gateway
+                  </div>
+                  
+                  <div class="qr-container" id="qrContainer">
+                    <div class="qr-placeholder-text">Enter billing details and click generate to render QR</div>
+                  </div>
+                  
+                  <div class="pay-details-row">
+                    <span class="pay-label">Merchant Name:</span>
+                    <span class="pay-value">Nexure Studios</span>
+                  </div>
+                  <div class="pay-details-row">
+                    <span class="pay-label">PhonePe VPA:</span>
+                    <span class="pay-value" id="terminalVpa">vpadmasree86-2@okhdfcbank</span>
+                  </div>
+                  <div class="pay-details-row">
+                    <span class="pay-label">Total Amount:</span>
+                    <span class="pay-value" id="terminalAmount">₹0.00</span>
+                  </div>
+
+                  <!-- Live Simulation Overlay (Hidden by default) -->
+                  <div class="simulation-overlay" id="simOverlay" style="display: none;">
+                    <div id="simLoading">
+                      <div class="spinner"></div>
+                      <h4>Awaiting QR Scan...</h4>
+                      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem; margin-bottom: 1.5rem;">Scan using PhonePe, Paytm, or GooglePay</p>
+                      <button class="btn btn-primary" style="width: auto; padding: 0.6rem 1.5rem;" onclick="simulateSuccessPayment()">Simulate Successful Pay</button>
+                    </div>
+                    
+                    <div id="simSuccess" style="display: none; text-align: left; width: 100%; max-width: 400px; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: 16px; background: #fff; box-shadow: var(--box-shadow); margin: 0 auto;">
+                      <div style="text-align: center; margin-bottom: 1rem;">
+                        <div class="simulation-success-icon" style="margin: 0 auto 0.5rem auto;">
+                          <i data-lucide="check"></i>
+                        </div>
+                        <h4 style="color: var(--success); font-family: var(--font-display);">Payment Successful!</h4>
+                        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--success); background-color: rgba(16, 185, 129, 0.08); padding: 0.2rem 0.6rem; border-radius: 100px; display: inline-block; margin-top: 0.25rem;">Official Receipt</span>
+                      </div>
+                      
+                      <div style="font-size: 0.85rem; border-top: 1px dashed var(--border-color); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Receipt ID:</span><strong id="receiptId">PAY-0000</strong></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Date & Time:</span><span id="receiptDate">Date</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Client:</span><strong id="receiptCustomer">Client</strong></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Detail:</span><span id="receiptDesc">Description</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Paid to UPI:</span><span>vpadmasree86-2@okhdfcbank</span></div>
+                        
+                        <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 0.75rem; margin-top: 0.25rem; font-size: 1.1rem; font-family: var(--font-display);"><span style="color: var(--text-main); font-weight: 700;">Total Paid:</span><strong style="color: var(--primary);" id="receiptAmount">₹0.00</strong></div>
+                      </div>
+                      
+                      <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" style="flex: 1; padding: 0.6rem; font-size: 0.9rem;" onclick="printReceipt()"><i data-lucide="printer"></i> Print Receipt</button>
+                        <button type="button" class="btn btn-primary" style="flex: 1; padding: 0.6rem; background-color: var(--success); font-size: 0.9rem;" onclick="closePaymentSimulation()">Done</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Transaction History Card -->
+            <div class="panel-card" style="margin-top: 2rem; margin-bottom: 0;">
+              <h3 class="card-title"><i data-lucide="history" style="color: var(--secondary);"></i> Recorded Transaction Log</h3>
+              <div class="table-container">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>TXN Date</th>
+                      <th>Client / Customer</th>
+                      <th>Invoice Detail</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="paymentHistoryBody">
+                    <!-- Loaded dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Tab 6: System Settings Panel -->
+        <section class="portal-tab-panel" id="tab-settings">
+          <h1 class="page-title">System Settings</h1>
+          <p class="page-desc">Configure owner credentials and control general storage system states.</p>
+          
+          <!-- Security change -->
+          <div class="panel-card" style="max-width: 600px;">
+            <h3 class="card-title"><i data-lucide="shield-alert" style="color: var(--danger);"></i> Change Owner Admin Credentials</h3>
+            
+            <div class="success-alert-box" id="ownerSuccessAlert">Owner credentials updated successfully!</div>
+            
+            <form id="ownerCredsForm" onsubmit="updateOwnerCredentials(event)">
+              <div class="input-group">
+                <label for="ownerNewUsername">Master Administrator Username / ID</label>
+                <div class="input-wrapper">
+                  <i data-lucide="user"></i>
+                  <input type="text" id="ownerNewUsername" class="form-control" required>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="ownerNewPassword">Master Password</label>
+                <div class="input-wrapper">
+                  <i data-lucide="lock"></i>
+                  <input type="text" id="ownerNewPassword" class="form-control" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-danger" style="width: auto; padding: 0.8rem 2rem;">Apply Security Credentials</button>
+            </form>
+          </div>
+
+          <!-- Storage Reset -->
+          <div class="panel-card" style="max-width: 600px; border-color: rgba(239, 68, 68, 0.2);">
+            <h3 class="card-title"><i data-lucide="refresh-cw" style="color: var(--danger);"></i> Seed / Reset Database</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Clears the current localStorage profiles and resets the system to original demo state (Karan, Aisha, Aura Brand Rebrand, and default Owner credentials).</p>
+            <button class="btn btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="resetSystemDatabase()">Clear & Re-Seed Database</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ----------------------------------------------------
+       9. CRUD MODALS (EMPLOYEE & PROJECTS)
+       ---------------------------------------------------- -->
+  <!-- ADD/EDIT EMPLOYEE MODAL -->
+  <div class="modal-overlay" id="employeeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="employeeModalTitle">Add New Employee</h3>
+        <button class="modal-close" onclick="closeEmployeeModal()"><i data-lucide="x"></i></button>
+      </div>
+      
+      <form id="employeeForm" onsubmit="saveEmployeeRecord(event)">
+        <div class="modal-body">
+          <input type="hidden" id="editEmployeeIndex">
+          
+          <div class="input-group">
+            <label for="empModalId">Employee ID (Generated or Manual)</label>
+            <div class="input-wrapper">
+              <i data-lucide="tag"></i>
+              <input type="text" id="empModalId" class="form-control" required>
+            </div>
+            <button type="button" class="btn btn-secondary" style="margin-top: 0.5rem; font-size: 0.8rem; padding: 0.4rem;" onclick="generateRandomEmpId()">Generate ID</button>
+          </div>
+          
+          <div class="input-group">
+            <label for="empModalName">Full Name</label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="empModalName" class="form-control" required>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label for="empModalRole">Company Role</label>
+            <div class="input-wrapper">
+              <i data-lucide="briefcase"></i>
+              <input type="text" id="empModalRole" class="form-control" placeholder="e.g. Lead Designer" required>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label for="empModalEmail">Email Address</label>
+            <div class="input-wrapper">
+              <i data-lucide="mail"></i>
+              <input type="email" id="empModalEmail" class="form-control" required>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label for="empModalPhone">Phone Number</label>
+            <div class="input-wrapper">
+              <i data-lucide="phone"></i>
+              <input type="text" id="empModalPhone" class="form-control" required>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label for="empModalPassword">System Password</label>
+            <div class="input-wrapper">
+              <i data-lucide="key-round"></i>
+              <input type="text" id="empModalPassword" class="form-control" placeholder="Password for portal login" required>
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" style="width: auto;" onclick="closeEmployeeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width: auto; background-color: var(--accent);">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT PROJECT MODAL -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projectModalTitle">Create Task Card</h3>
+        <button class="modal-close" onclick="closeProjectModal()"><i data-lucide="x"></i></button>
+      </div>
+      
+      <form id="projectForm" onsubmit="saveProjectRecord(event)">
+        <div class="modal-body">
+          <input type="hidden" id="editProjectIndex">
+          
+          <div class="input-group">
+            <label for="projModalId">Task ID (Read Only / Generated)</label>
+            <div class="input-wrapper">
+              <i data-lucide="hash"></i>
+              <input type="text" id="projModalId" class="form-control" readonly style="background-color: var(--border-color); color: var(--text-muted); cursor: not-allowed;">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="projModalName">Task Name</label>
+            <div class="input-wrapper">
+              <i data-lucide="folder"></i>
+              <input type="text" id="projModalName" class="form-control" placeholder="e.g. Website Rebrand" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="projModalDesc">Task Description</label>
+            <textarea id="projModalDesc" class="form-control" style="height: 80px; padding-left: 1rem; font-family: inherit; font-size: 0.95rem; resize: none;" placeholder="Provide brief outline of task targets..." required></textarea>
+          </div>
+
+          <div class="input-group">
+            <label for="projModalAssign">Assigned Employee</label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <select id="projModalAssign" class="form-control" style="appearance: none; padding-left: 2.8rem; background-color: var(--bg-main);" required>
+                <!-- Dynamically loaded employees option list -->
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="projModalDeadline">Deadline Date</label>
+            <div class="input-wrapper">
+              <i data-lucide="calendar"></i>
+              <input type="date" id="projModalDeadline" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="projModalStatus">Current Status</label>
+            <div class="input-wrapper">
+              <i data-lucide="activity"></i>
+              <select id="projModalStatus" class="form-control" style="appearance: none; padding-left: 2.8rem; background-color: var(--bg-main);" required>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" style="width: auto;" onclick="closeProjectModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width: auto; background-color: var(--accent);">Allocate Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let activeOwner = null;
+    let paymentInProgress = null;
+
+    // Run startup binders
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      checkAuthentication();
+    });
+
+    // Check sessionStorage to verify authentication
+    function checkAuthentication() {
+      const isLogged = sessionStorage.getItem('nexure_current_owner');
+      
+      if (isLogged) {
+        activeOwner = JSON.parse(isLogged);
+        
+        // Hide Login UI, Show Workspace
+        document.getElementById('loginModule').style.display = 'none';
+        document.getElementById('portalWorkspace').style.display = 'flex';
+        
+        // Update credentials panel label
+        document.getElementById('masterCredentialLabel').textContent = `User ID: ${activeOwner.username}`;
+        
+        // Populate Forms/Tables
+        loadOverviewDashboard();
+        loadEmployeesTable();
+        loadProjectsTable();
+        loadAttendanceHistoryTable();
+        loadPaymentHistory();
+        
+        // Setup owner settings defaults
+        document.getElementById('ownerNewUsername').value = activeOwner.username;
+        document.getElementById('ownerNewPassword').value = activeOwner.password;
+        
+        lucide.createIcons();
+      } else {
+        document.getElementById('loginModule').style.display = 'flex';
+        document.getElementById('portalWorkspace').style.display = 'none';
+      }
+    }
+
+    // Authenticate Admin Credentials
+    function handleLogin(e) {
+      e.preventDefault();
+      const idInput = document.getElementById('ownerUsername').value.trim();
+      const passInput = document.getElementById('ownerPassword').value;
+      const errorDiv = document.getElementById('loginError');
+
+      // Fetch owner credentials from localStorage (fallback to 9696 if empty)
+      let storedOwner = localStorage.getItem('nexure_owner');
+      if (!storedOwner) {
+        const defaultOwner = { username: "9696", password: "9696" };
+        localStorage.setItem('nexure_owner', JSON.stringify(defaultOwner));
+        storedOwner = JSON.stringify(defaultOwner);
+      }
+      
+      const parsedOwner = JSON.parse(storedOwner);
+      
+      if (parsedOwner.username === idInput && parsedOwner.password === passInput) {
+        sessionStorage.setItem('nexure_current_owner', JSON.stringify(parsedOwner));
+        errorDiv.style.display = 'none';
+        document.getElementById('loginForm').reset();
+        checkAuthentication();
+      } else {
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    // Owner Logout
+    function handleLogout() {
+      sessionStorage.removeItem('nexure_current_owner');
+      activeOwner = null;
+      checkAuthentication();
+    }
+
+    // Switch Admin Tabs
+    function switchTab(tabId, el) {
+      // Sidebar link toggle
+      document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      el.classList.add('active');
+      
+      // Panel switch
+      document.querySelectorAll('.portal-tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      
+      // Real-time loaders
+      if (tabId === 'overview') {
+        loadOverviewDashboard();
+      } else if (tabId === 'employees') {
+        loadEmployeesTable();
+      } else if (tabId === 'projects') {
+        loadProjectsTable();
+      } else if (tabId === 'attendance') {
+        loadAttendanceHistoryTable();
+      } else if (tabId === 'payments') {
+        loadPaymentHistory();
+      }
+      
+      lucide.createIcons();
+    }
+
+    // ----------------------------------------------------
+    // TAB LOADER: OVERVIEW
+    // ----------------------------------------------------
+    function loadOverviewDashboard() {
+      const employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      const projects = JSON.parse(localStorage.getItem('nexure_projects') || '[]');
+      const payments = JSON.parse(localStorage.getItem('nexure_payments') || '[]');
+      const attendance = JSON.parse(localStorage.getItem('nexure_attendance') || '[]');
+      
+      // 1. Total counts
+      document.getElementById('countEmployees').textContent = employees.length;
+      document.getElementById('countProjects').textContent = projects.length;
+      
+      // Revenue sum
+      const totalRevenue = payments
+        .filter(p => p.status === 'Success')
+        .reduce((sum, item) => sum + parseFloat(item.amount || 0), 0);
+      document.getElementById('countRevenue').textContent = `₹${totalRevenue.toLocaleString()}`;
+      
+      // 2. Active Clock-ins
+      const activeKeys = Object.keys(localStorage).filter(key => key.startsWith('nexure_clockin_'));
+      document.getElementById('countActiveShifts').textContent = activeKeys.length;
+      
+      const feedContainer = document.getElementById('activeShiftsFeed');
+      if (activeKeys.length === 0) {
+        feedContainer.innerHTML = `
+          <div style="text-align: center; padding: 2rem; color: var(--text-light); font-size: 0.9rem;">
+            <i data-lucide="coffee" style="width: 32px; height: 32px; margin-bottom: 0.5rem;"></i>
+            <p>All employees are currently clocked out.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+      
+      let feedHtml = '';
+      activeKeys.forEach(key => {
+        const empId = key.replace('nexure_clockin_', '');
+        const emp = employees.find(e => e.id === empId);
+        const clockinISO = localStorage.getItem(key);
+        const durationMin = Math.round((new Date() - new Date(clockinISO)) / (1000 * 60));
+        
+        if (emp) {
+          feedHtml += `
+            <div class="feed-item">
+              <div class="feed-user-details">
+                <img src="${emp.avatar || 'https://api.dicebear.com/7.x/adventurer/svg?seed='+emp.name}" class="feed-user-avatar">
+                <div>
+                  <div class="feed-user-name">${emp.name} <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-light)">(${emp.id})</span></div>
+                  <div class="feed-user-role">${emp.role}</div>
+                </div>
+              </div>
+              <div class="feed-status">
+                <span></span> Clocked in (${Math.floor(durationMin/60)}h ${durationMin%60}m ago)
+              </div>
+            </div>
+          `;
+        }
+      });
+      
+      feedContainer.innerHTML = feedHtml;
+      lucide.createIcons();
+    }
+
+    // ----------------------------------------------------
+    // CRUD: EMPLOYEE MANAGEMENT
+    // ----------------------------------------------------
+    function loadEmployeesTable() {
+      const tbody = document.getElementById('employeesTableBody');
+      const employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      
+      if (employees.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-light);">
+              No employees registered. Click "Add New Employee" to get started.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      let html = '';
+      employees.forEach((emp, index) => {
+        html += `
+          <tr>
+            <td>
+              <div class="table-user-cell">
+                <img src="${emp.avatar || 'https://api.dicebear.com/7.x/adventurer/svg?seed='+emp.name}" class="table-user-avatar">
+                <strong>${emp.name}</strong>
+              </div>
+            </td>
+            <td><code>${emp.id}</code></td>
+            <td>${emp.role}</td>
+            <td>
+              <div style="font-size: 0.85rem;"><strong>E:</strong> ${emp.email}</div>
+              <div style="font-size: 0.85rem;"><strong>P:</strong> ${emp.phone}</div>
+            </td>
+            <td><code>${emp.password}</code></td>
+            <td>
+              <div class="action-btn-group">
+                <button class="btn-action-small" onclick="openEditEmployeeModal(${index})" title="Edit Employee"><i data-lucide="edit"></i></button>
+                <button class="btn-action-small danger" onclick="deleteEmployeeRecord(${index})" title="Delete Employee"><i data-lucide="trash-2"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      
+      tbody.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function openAddEmployeeModal() {
+      document.getElementById('employeeModalTitle').textContent = "Add New Employee";
+      document.getElementById('employeeForm').reset();
+      document.getElementById('editEmployeeIndex').value = "";
+      document.getElementById('empModalId').readOnly = false;
+      document.getElementById('empModalId').style.backgroundColor = "";
+      document.getElementById('empModalId').style.cursor = "";
+      
+      generateRandomEmpId();
+      
+      document.getElementById('employeeModal').classList.add('open');
+    }
+
+    function generateRandomEmpId() {
+      const randNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('empModalId').value = `EMP-${randNum}`;
+    }
+
+    function openEditEmployeeModal(index) {
+      const employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      const emp = employees[index];
+      
+      document.getElementById('employeeModalTitle').textContent = "Edit Employee Profile";
+      document.getElementById('editEmployeeIndex').value = index;
+      
+      document.getElementById('empModalId').value = emp.id;
+      document.getElementById('empModalId').readOnly = true;
+      document.getElementById('empModalId').style.backgroundColor = "var(--border-color)";
+      document.getElementById('empModalId').style.cursor = "not-allowed";
+      
+      document.getElementById('empModalName').value = emp.name;
+      document.getElementById('empModalRole').value = emp.role;
+      document.getElementById('empModalEmail').value = emp.email;
+      document.getElementById('empModalPhone').value = emp.phone;
+      document.getElementById('empModalPassword').value = emp.password;
+      
+      document.getElementById('employeeModal').classList.add('open');
+      lucide.createIcons();
+    }
+
+    function closeEmployeeModal() {
+      document.getElementById('employeeModal').classList.remove('open');
+    }
+
+    function saveEmployeeRecord(e) {
+      e.preventDefault();
+      const indexStr = document.getElementById('editEmployeeIndex').value;
+      const empId = document.getElementById('empModalId').value.trim();
+      const name = document.getElementById('empModalName').value.trim();
+      const role = document.getElementById('empModalRole').value.trim();
+      const email = document.getElementById('empModalEmail').value.trim();
+      const phone = document.getElementById('empModalPhone').value.trim();
+      const password = document.getElementById('empModalPassword').value;
+      
+      let employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      
+      const newEmp = {
+        id: empId,
+        name,
+        role,
+        email,
+        phone,
+        password,
+        avatar: `https://api.dicebear.com/7.x/adventurer/svg?seed=${name}`
+      };
+      
+      if (indexStr === "") {
+        // Create new, ensure ID doesn't already exist
+        if (employees.some(e => e.id.toUpperCase() === empId.toUpperCase())) {
+          alert(`Error: Employee with ID ${empId} already exists.`);
+          return;
+        }
+        employees.push(newEmp);
+      } else {
+        // Edit existing
+        const index = parseInt(indexStr);
+        employees[index] = newEmp;
+      }
+      
+      localStorage.setItem('nexure_employees', JSON.stringify(employees));
+      closeEmployeeModal();
+      loadEmployeesTable();
+      showSuccessAlert('employeeSuccessAlert');
+    }
+
+    function deleteEmployeeRecord(index) {
+      const employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      const emp = employees[index];
+      
+      if (confirm(`Are you sure you want to permanently delete employee: ${emp.name} (${emp.id})?`)) {
+        // Remove active checkins
+        localStorage.removeItem(`nexure_clockin_${emp.id}`);
+        
+        employees.splice(index, 1);
+        localStorage.setItem('nexure_employees', JSON.stringify(employees));
+        loadEmployeesTable();
+      }
+    }
+
+    // ----------------------------------------------------
+    // CRUD: PROJECT & WORK ALLOCATOR
+    // ----------------------------------------------------
+    function loadProjectsTable() {
+      const tbody = document.getElementById('projectsTableBody');
+      const projects = JSON.parse(localStorage.getItem('nexure_projects') || '[]');
+      const employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      
+      if (projects.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-light);">
+              No projects allocated. Click "Create Task Card" to schedule work.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      let html = '';
+      projects.forEach((proj, index) => {
+        const emp = employees.find(e => e.id === proj.assignedTo);
+        const empName = emp ? `${emp.name} (${emp.id})` : `Unassigned / Deleted (${proj.assignedTo})`;
+        
+        let badgeClass = 'pending';
+        if (proj.status === 'In Progress') badgeClass = 'progress';
+        else if (proj.status === 'Completed') badgeClass = 'completed';
+        
+        html += `
+          <tr>
+            <td>
+              <strong>${proj.name}</strong>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">${proj.description || ''}</div>
+            </td>
+            <td>${empName}</td>
+            <td><code>${proj.deadline}</code></td>
+            <td><span class="status-badge ${badgeClass}">${proj.status}</span></td>
+            <td>
+              <div class="action-btn-group">
+                <button class="btn-action-small" onclick="openEditProjectModal(${index})" title="Edit Task"><i data-lucide="edit"></i></button>
+                <button class="btn-action-small danger" onclick="deleteProjectRecord(${index})" title="Delete Task"><i data-lucide="trash-2"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      
+      tbody.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function populateEmployeeDropdown(selectedId = "") {
+      const select = document.getElementById('projModalAssign');
+      const employees = JSON.parse(localStorage.getItem('nexure_employees') || '[]');
+      
+      let optionsHtml = '<option value="">-- Choose Employee --</option>';
+      employees.forEach(emp => {
+        optionsHtml += `<option value="${emp.id}" ${emp.id === selectedId ? 'selected' : ''}>${emp.name} (${emp.id}) - ${emp.role}</option>`;
+      });
+      select.innerHTML = optionsHtml;
+    }
+
+    function openAddProjectModal() {
+      document.getElementById('projectModalTitle').textContent = "Create Task Card";
+      document.getElementById('projectForm').reset();
+      document.getElementById('editProjectIndex').value = "";
+      
+      document.getElementById('projModalId').value = `PRJ-${Date.now().toString().slice(-6)}`;
+      
+      populateEmployeeDropdown();
+      
+      document.getElementById('projectModal').classList.add('open');
+      lucide.createIcons();
+    }
+
+    function openEditProjectModal(index) {
+      const projects = JSON.parse(localStorage.getItem('nexure_projects') || '[]');
+      const proj = projects[index];
+      
+      document.getElementById('projectModalTitle').textContent = "Edit Project details";
+      document.getElementById('editProjectIndex').value = index;
+      
+      document.getElementById('projModalId').value = proj.id;
+      document.getElementById('projModalName').value = proj.name;
+      document.getElementById('projModalDesc').value = proj.description || '';
+      document.getElementById('projModalDeadline').value = proj.deadline;
+      document.getElementById('projModalStatus').value = proj.status;
+      
+      populateEmployeeDropdown(proj.assignedTo);
+      
+      document.getElementById('projectModal').classList.add('open');
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+
+    function saveProjectRecord(e) {
+      e.preventDefault();
+      const indexStr = document.getElementById('editProjectIndex').value;
+      const projId = document.getElementById('projModalId').value;
+      const name = document.getElementById('projModalName').value.trim();
+      const desc = document.getElementById('projModalDesc').value.trim();
+      const assignedTo = document.getElementById('projModalAssign').value;
+      const deadline = document.getElementById('projModalDeadline').value;
+      const status = document.getElementById('projModalStatus').value;
+      
+      let projects = JSON.parse(localStorage.getItem('nexure_projects') || '[]');
+      
+      const newProj = {
+        id: projId,
+        name,
+        description: desc,
+        assignedTo,
+        deadline,
+        status
+      };
+      
+      if (indexStr === "") {
+        projects.push(newProj);
+      } else {
+        const index = parseInt(indexStr);
+        projects[index] = newProj;
+      }
+      
+      localStorage.setItem('nexure_projects', JSON.stringify(projects));
+      closeProjectModal();
+      loadProjectsTable();
+      showSuccessAlert('projectSuccessAlert');
+    }
+
+    function deleteProjectRecord(index) {
+      const projects = JSON.parse(localStorage.getItem('nexure_projects') || '[]');
+      const proj = projects[index];
+      
+      if (confirm(`Are you sure you want to permanently delete task card: ${proj.name}?`)) {
+        projects.splice(index, 1);
+        localStorage.setItem('nexure_projects', JSON.stringify(projects));
+        loadProjectsTable();
+      }
+    }
+
+    // ----------------------------------------------------
+    // AUDIT: ATTENDANCE HISTORY
+    // ----------------------------------------------------
+    function loadAttendanceHistoryTable(filteredLogs = null) {
+      const tbody = document.getElementById('attendanceTableBody');
+      const attendance = filteredLogs || JSON.parse(localStorage.getItem('nexure_attendance') || '[]');
+      
+      // Reverse array to show newest first
+      const logs = [...attendance].reverse();
+      
+      if (logs.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-light);">
+              No attendance records matching standard filters.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      let html = '';
+      logs.forEach(log => {
+        const checkinStr = new Date(log.clockIn).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const checkoutStr = log.clockOut 
+          ? new Date(log.clockOut).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) 
+          : 'Active Shift';
+        
+        html += `
+          <tr>
+            <td><strong>${log.date}</strong></td>
+            <td><strong>${log.name}</strong></td>
+            <td><code>${log.employeeId}</code></td>
+            <td>${checkinStr}</td>
+            <td>${checkoutStr}</td>
+            <td>${log.duration || 'Running...'}</td>
+          </tr>
+        `;
+      });
+      
+      tbody.innerHTML = html;
+    }
+
+    function filterAttendanceLogs() {
+      const searchName = document.getElementById('attendanceSearchName').value.toLowerCase();
+      const searchDate = document.getElementById('attendanceSearchDate').value;
+      const attendance = JSON.parse(localStorage.getItem('nexure_attendance') || '[]');
+      
+      const filtered = attendance.filter(log => {
+        const matchesName = log.name.toLowerCase().includes(searchName) || log.employeeId.toLowerCase().includes(searchName);
+        const matchesDate = searchDate === "" || log.date === searchDate;
+        return matchesName && matchesDate;
+      });
+      
+      loadAttendanceHistoryTable(filtered);
+    }
+
+    function resetAttendanceFilters() {
+      document.getElementById('attendanceSearchName').value = "";
+      document.getElementById('attendanceSearchDate').value = "";
+      loadAttendanceHistoryTable();
+    }
+
+    // ----------------------------------------------------
+    // INVOICING: PHONEPE gateway simulator
+    // ----------------------------------------------------
+    function generatePaymentQR(e) {
+      e.preventDefault();
+      const customerName = document.getElementById('payCustomer').value.trim();
+      const desc = document.getElementById('payDesc').value.trim();
+      const amount = parseFloat(document.getElementById('payAmount').value);
+      
+      // PhonePe details
+      const phonepeUpiId = "vpadmasree86-2@okhdfcbank";
+      
+      // Form UPI dynamic payload
+      // Format: upi://pay?pa={upiId}&pn=Nexure%20Studios&am={amount}&cu=INR
+      const upiString = `upi://pay?pa=${phonepeUpiId}&pn=Nexure%20Studios&am=${amount}&cu=INR`;
+      const qrDataUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+      
+      // Update scan container
+      const qrContainer = document.getElementById('qrContainer');
+      qrContainer.innerHTML = `<img src="${qrDataUrl}" alt="UPI QR Code - PhonePe">`;
+      
+      // Update details
+      document.getElementById('terminalAmount').textContent = `₹${amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      
+      // Create pending transaction object
+      paymentInProgress = {
+        id: `PAY-${Date.now()}`,
+        customerName,
+        description: desc,
+        amount: amount.toString(),
+        upiString,
+        timestamp: new Date().toISOString(),
+        status: "Pending"
+      };
+      
+      // Open Overlay simulation screen
+      document.getElementById('simOverlay').style.display = 'flex';
+      document.getElementById('simLoading').style.display = 'block';
+      document.getElementById('simSuccess').style.display = 'none';
+      
+      lucide.createIcons();
+    }
+
+    function simulateSuccessPayment() {
+      if (!paymentInProgress) return;
+      
+      paymentInProgress.status = "Success";
+      
+      // Save transaction to DB
+      let dbPayments = JSON.parse(localStorage.getItem('nexure_payments') || '[]');
+      dbPayments.push(paymentInProgress);
+      localStorage.setItem('nexure_payments', JSON.stringify(dbPayments));
+      
+      // Populate Receipt Mockup
+      document.getElementById('receiptId').textContent = paymentInProgress.id;
+      document.getElementById('receiptDate').textContent = new Date(paymentInProgress.timestamp).toLocaleString();
+      document.getElementById('receiptCustomer').textContent = paymentInProgress.customerName;
+      document.getElementById('receiptDesc').textContent = paymentInProgress.description;
+      document.getElementById('receiptAmount').textContent = `₹${parseFloat(paymentInProgress.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      
+      // Toggle overlay screen to success state
+      document.getElementById('simLoading').style.display = 'none';
+      document.getElementById('simSuccess').style.display = 'block';
+      
+      loadPaymentHistory();
+      loadOverviewDashboard();
+      lucide.createIcons();
+    }
+
+    function printReceipt() {
+      if (!paymentInProgress) return;
+      const receiptWindow = window.open('', '_blank', 'width=600,height=755');
+      const dateStr = new Date(paymentInProgress.timestamp).toLocaleString();
+      receiptWindow.document.write(`
+        <html>
+        <head>
+          <title>Nexure Studios - Payment Receipt</title>
+          <style>
+            body { font-family: 'Inter', sans-serif; padding: 40px; background-color: #f8fafc; color: #0f172a; }
+            .receipt-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); max-width: 500px; margin: 0 auto; }
+            .header { text-align: center; border-bottom: 2px dashed #e2e8f0; padding-bottom: 20px; margin-bottom: 20px; }
+            .logo { font-size: 24px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+            .success-badge { display: inline-block; background-color: #d1fae5; color: #065f46; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 9999px; margin-top: 10px; text-transform: uppercase; }
+            .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+            .row:last-of-type { border-bottom: none; }
+            .label { color: #64748b; }
+            .value { font-weight: 600; }
+            .amount-row { justify-content: space-between; border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a; padding: 15px 0; margin-top: 20px; font-size: 18px; font-weight: 800; }
+            .footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 30px; }
+            @media print {
+              body { background: white; padding: 0; }
+              .receipt-card { box-shadow: none; border: none; }
+            }
+          </style>
+        </head>
+        <body onload="window.print()">
+          <div class="receipt-card">
+            <div class="header">
+              <div class="logo">NEXURE STUDIOS</div>
+              <div style="font-size: 14px; color: #64748b; margin-top: 5px;">Payment Receipt</div>
+              <div class="success-badge">Paid Successfully</div>
+            </div>
+            <div class="row">
+              <span class="label">Receipt ID</span>
+              <span class="value">${paymentInProgress.id}</span>
+            </div>
+            <div class="row">
+              <span class="label">Date & Time</span>
+              <span class="value">${dateStr}</span>
+            </div>
+            <div class="row">
+              <span class="label">Billed To</span>
+              <span class="value">${paymentInProgress.customerName}</span>
+            </div>
+            <div class="row">
+              <span class="label">Description</span>
+              <span class="value">${paymentInProgress.description}</span>
+            </div>
+            <div class="row">
+              <span class="label">Paid to UPI</span>
+              <span class="value">vpadmasree86-2@okhdfcbank</span>
+            </div>
+            <div class="row">
+              <span class="label">Transaction Status</span>
+              <span class="value" style="color: #10b981;">SUCCESS</span>
+            </div>
+            <div class="row amount-row">
+              <span class="label" style="color: #0f172a;">Total Paid</span>
+              <span class="value">₹${parseFloat(paymentInProgress.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+            </div>
+            <div class="footer">
+              Thank you for your business!<br>
+              Nexure Studios &copy; 2026. All rights reserved.
+            </div>
+          </div>
+        </body>
+        </html>
+      `);
+      receiptWindow.document.close();
+    }
+
+    function closePaymentSimulation() {
+      document.getElementById('simOverlay').style.display = 'none';
+      paymentInProgress = null;
+      document.getElementById('paymentForm').reset();
+    }
+
+    function loadPaymentHistory() {
+      const tbody = document.getElementById('paymentHistoryBody');
+      const payments = JSON.parse(localStorage.getItem('nexure_payments') || '[]');
+      
+      const list = [...payments].reverse();
+      
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 1.5rem; color: var(--text-light);">
+              No recorded payments found. Generate invoice scan details to simulate client transactions.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      let html = '';
+      list.forEach(pay => {
+        const payDate = new Date(pay.timestamp).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        
+        let statusBadge = `<span class="status-badge completed">Paid</span>`;
+        let actionsHtml = '';
+        if (pay.status === 'Success') {
+          actionsHtml = `<button type="button" class="btn-action-small" onclick="viewPastReceipt('${pay.id}')" title="View Receipt"><i data-lucide="file-text"></i></button>`;
+        } else {
+          statusBadge = `<span class="status-badge pending">Awaiting Pay</span>`;
+        }
+        
+        html += `
+          <tr>
+            <td><code>${payDate}</code></td>
+            <td><strong>${pay.customerName}</strong></td>
+            <td>${pay.description}</td>
+            <td><strong>₹${parseFloat(pay.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</strong></td>
+            <td>${statusBadge}</td>
+            <td>${actionsHtml}</td>
+          </tr>
+        `;
+      });
+      
+      tbody.innerHTML = html;
+    }
+
+    function viewPastReceipt(payId) {
+      const payments = JSON.parse(localStorage.getItem('nexure_payments') || '[]');
+      const pay = payments.find(p => p.id === payId);
+      if (!pay) return;
+      
+      // Store in active context so printReceipt works
+      paymentInProgress = pay;
+      
+      // Populate Receipt Mockup
+      document.getElementById('receiptId').textContent = pay.id;
+      document.getElementById('receiptDate').textContent = new Date(pay.timestamp).toLocaleString();
+      document.getElementById('receiptCustomer').textContent = pay.customerName;
+      document.getElementById('receiptDesc').textContent = pay.description;
+      document.getElementById('receiptAmount').textContent = `₹${parseFloat(pay.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      
+      // Show Overlay screen in Success Receipt mode directly (skip loading)
+      document.getElementById('simOverlay').style.display = 'flex';
+      document.getElementById('simLoading').style.display = 'none';
+      document.getElementById('simSuccess').style.display = 'block';
+      
+      lucide.createIcons();
+    }
+
+    // ----------------------------------------------------
+    // SETTINGS PANEL
+    // ----------------------------------------------------
+    function updateOwnerCredentials(e) {
+      e.preventDefault();
+      
+      const newUsername = document.getElementById('ownerNewUsername').value.trim();
+      const newPassword = document.getElementById('ownerNewPassword').value;
+      
+      const updatedCreds = {
+        username: newUsername,
+        password: newPassword
+      };
+      
+      // Update in localStorage
+      localStorage.setItem('nexure_owner', JSON.stringify(updatedCreds));
+      
+      // Update current session
+      sessionStorage.setItem('nexure_current_owner', JSON.stringify(updatedCreds));
+      activeOwner = updatedCreds;
+      
+      // Sync label
+      document.getElementById('masterCredentialLabel').textContent = `User ID: ${activeOwner.username}`;
+      
+      // Notify
+      showSuccessAlert('ownerSuccessAlert');
+    }
+
+    function resetSystemDatabase() {
+      if (confirm("Are you sure you want to reset all LocalStorage database content back to standard seed settings? Current custom additions will be deleted.")) {
+        // Clear variables
+        localStorage.removeItem('nexure_owner');
+        localStorage.removeItem('nexure_employees');
+        localStorage.removeItem('nexure_projects');
+        localStorage.removeItem('nexure_attendance');
+        localStorage.removeItem('nexure_payments');
+        
+        // Remove individual employee clockins
+        Object.keys(localStorage).forEach(key => {
+          if (key.startsWith('nexure_clockin_')) {
+            localStorage.removeItem(key);
+          }
+        });
+        
+        // Clear active session
+        sessionStorage.clear();
+        
+        alert("Database successfully reset. You will be redirected to the main landing page.");
+        window.location.href = "public_site.html";
+      }
+    }
+
+    // Success Alerts Helper
+    function showSuccessAlert(alertId) {
+      const alertDiv = document.getElementById(alertId);
+      alertDiv.style.display = 'block';
+      setTimeout(() => {
+        alertDiv.style.display = 'none';
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
